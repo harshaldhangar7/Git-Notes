@@ -863,6 +863,11 @@ Sample output (`git status -s -b`):
 ```
 
 **How to read short codes (`XY file`):**
+
+![git status Symbols and Meaning](./images/git-status-symbols.jpg)
+
+*(Quick note: In the graphic's example box, unstaged `M` belongs in the **second** column with a leading space: ` M index.html`, while staged `M` goes in the **first** column: `M  index.html`.)*
+
 - **Left column (`X`)** = Staging Area · **Right column (`Y`)** = Working Directory
 - `??` = Untracked new file
 - `A ` = New file staged
@@ -870,6 +875,8 @@ Sample output (`git status -s -b`):
 - ` M` = Modified, not staged yet
 - `MM` = Staged AND edited again afterward
 - `D ` / ` D` = Deleted (staged / unstaged)
+- `R ` = Renamed and staged
+- `UU` = Merge conflict (covered in Day 2)
 - `## main` = Current branch name
 
 | Flag | Meaning | Example | When to use |
