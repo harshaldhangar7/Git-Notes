@@ -113,13 +113,7 @@ They differ in **where** project history is stored and **how** people share upda
 #### A. Local Version Control System (LVCS)
 Version history is stored on **one computer only**. Sharing and teamwork are not built in.
 
-```text
-+----------------------------------+
-|          Your Computer           |
-|  Working Files ---> History DB   |
-|  (index.html)      (v1, v2, v3)  |
-+----------------------------------+
-```
+![Local Version Control System](./images/local-vcs.png)
 - **Examples:** RCS (Revision Control System).
 - **Advantages:** Simple, works offline, history stays on the same machine.
 - **Limitations:** Hard to collaborate; a disk failure loses history without a separate backup.
@@ -127,17 +121,7 @@ Version history is stored on **one computer only**. Sharing and teamwork are not
 #### B. Centralized Version Control System (CVCS)
 A **single central server** stores the repository history. Developers connect to it to get files and submit changes.
 
-```text
-       +----------------------------+
-       |      Central Server        |
-       |   (Full History: v1..v99)  |
-       +-------------+--------------+
-           /         |         \
-      +--------+ +--------+ +--------+
-      | Dev A  | | Dev B  | | Dev C  |
-      | files  | | files  | | files  |
-      +--------+ +--------+ +--------+
-```
+![Centralized Version Control System](./images/centralized-vcs.png)
 - **Examples:** Apache Subversion (SVN), CVS, Perforce.
 - **Advantages:** One central source of truth; easy admin access control.
 - **Limitations:** Needs server/network access; the server is a **single point of failure** if not backed up.
@@ -145,17 +129,7 @@ A **single central server** stores the repository history. Developers connect to
 #### C. Distributed Version Control System (DVCS)
 **Every developer** has a full copy of the repository history on their own computer. Developers commit locally, then exchange updates with remote repositories.
 
-```text
-       +----------------------------+
-       |       Remote Server        |
-       |   (Full History: v1..v99)  |
-       +-------------+--------------+
-           /         |         \
-     +----------+ +----------+ +----------+
-     |  Dev A   | |  Dev B   | |  Dev C   |
-     | Full DB  | | Full DB  | | Full DB  |
-     +----------+ +----------+ +----------+
-```
+![Distributed Version Control System](./images/distributed-vcs.png)
 - **Examples:** **Git**, Mercurial.
 - **Advantages:** Local commits, works offline, fast, multiple full backups, flexible branching.
 - **Limitations:** Teams need a clear workflow; careless merges or force pushes can disrupt shared work.
@@ -319,18 +293,9 @@ Every file is in one of four states: **untracked**, **modified**, **staged**, or
 
 ### What
 
-```text
-+-------------------+    git add    +----------------+   git commit   +------------------+
-| Working Directory | ------------> |  Staging Area  | -------------> | Local Repository |
-| (editable files)  |               |    (Index)     |                |   (.git folder)  |
-+-------------------+               +----------------+                +------------------+
-                                                                               |
-                                                             (Day 2 preview)   v
-                                                                     +-------------------+
-                                                                     | Remote Repository |
-                                                                     | (GitHub / GitLab) |
-                                                                     +-------------------+
-```
+![How Git Actually Works: Working Directory, Staging Area, Local Repo, and Remote Repo](./images/how-git-works.png)
+
+*(Note: For **Day 1**, focus on the **three local areas** and `git add` / `git commit`. The extra arrows shown in the image are a preview for later days!)*
 
 - **Working Directory:** Your project folder (`my-first-project`) where you create and edit files.
 - **Staging Area (Index):** A waiting room (`.git/index`) where you pick *exactly* which changes go into the next commit.
